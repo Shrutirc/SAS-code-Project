@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_means_timeid",
+  "source_file": "ShrutiCHandna_Traffic volume prediction Code.sas",
+  "source_blob_sha": "0e32b165d29534a7f7b3a127b8d207f329a9e2c6",
+  "source_commit": "953d2afbea322565ade3ae1e7294f586b16e180a",
+  "notes": "Daily averaging with PROC MEANS (CLASS date1), TIMEID and SGPLOT; the CSV import is replaced by a 96-row inline data step with the same columns"
+}

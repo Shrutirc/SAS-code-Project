@@ -1,0 +1,74 @@
+                                   Traffic Volume Prediction On Metro Interstate I-94                                  1
+                                                                                  06:11 Tuesday, December 15, 2026
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.IMPORT            Observations          96
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/15/2026 06:11:55    Observation Length    48
+                          Last Modified        12/15/2026 06:11:55    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    169
+Filename            /tmp/work/r_6b6b255a0a9e4e4b8112002174346885/work/987bb40e-9d7b-4d19-90b9-848fe0427638/import.parque
+                    t
+Release Created     1.5.141
+Host Created        LINUX
+Inode Number        3704739
+Access Permission   rw-r--r--
+File Size (bytes)   4441
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                   #    Variable          Type    Len    Format
+
+                                   3    clouds_all        Num       8
+                                   1    date_time         Num       8    DATETIME20.
+                                   4    rain_1h           Num       8
+                                   5    snow_1h           Num       8
+                                   6    temp              Num       8
+                                   2    traffic_volume    Num       8
+
+                                   Traffic Volume Prediction On Metro Interstate I-94                                  2
+                                                                                  06:11 Tuesday, December 15, 2026
+
+                                                  The TIMEID Procedure
+
+                                                    Time Component
+                                      Value                                 Interval
+                                      Index      date1    Offset      Span     Count
+                                   --------  ---------  --------  --------  --------
+                                          1  01OCT2016         0         .         1
+                                          2  02OCT2016         0         1         1
+                                          3  03OCT2016         0         1         1
+                                          4  04OCT2016         0         1         1
+                                          5  05OCT2016         0         1         1
+                                          6  06OCT2016         0         1         1
+
+                                                Time ID Values for DATE1
+                                          Value                                  
+                                          Index      date1  Frequency  Percentage
+                                       --------  ---------  ---------  ----------
+                                              1  01OCT2016          1   16.666667
+                                              2  02OCT2016          1   16.666667
+                                              3  03OCT2016          1   16.666667
+                                              4  04OCT2016          1   16.666667
+                                              5  05OCT2016          1   16.666667
+                                              6  06OCT2016          1   16.666667
+
+                                                     Time ID Value Summary        
+
+                                             Number of Observations       6       
+                                             Number of Nonmissing Values  6       
+                                             Number of Missing Values     0       
+                                             Number of Invalid Values     0       
+
