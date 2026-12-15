@@ -1,0 +1,66 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /** "Final Project DSCI 5340- Predictive Analytics and Business Forecasting"**/
+4
+5          Title "Traffic Volume Prediction On Metro Interstate I-94";
+6
+7          /* sample daily averages standing in for the DailyAvgTraffic table; a few days are absent, as in the original data */
+8          data DailyAvgTraffic;
+9          	do i = 0 to 89;
+10         		if mod(i,23) ne 11 then do;
+11         			date1 = '01JUL2017'd + i;
+12         			traffic_volume_Mean = round(3300 + 450*sin(i/7*2*constant('pi')) + 12*sin(i*1.3) + 3*i);
+13         			clouds_all_Mean = round(50 + 30*sin(i*0.9), 0.01);
+14         			rain_1h_Mean = round(abs(0.05*sin(i*2.1)), 0.0001);
+15         			snow_1h_Mean = 0;
+16         			temp_Mean = round(290 + 5*sin(i/30) + 1.5*sin(i*1.7), 0.01);
+17         			output;
+18         		end;
+19         	end;
+20         	format date1 date9.;
+21         	drop i;
+22         run;
+
+NOTE: The data set WORK.DAILYAVGTRAFFIC has 86 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         proc timeseries data=DailyAvgTraffic out=DailyAvgTrafficWithMissingValues;
+25         id date1 interval=day;
+26         var traffic_volume_Mean clouds_all_Mean rain_1h_Mean snow_1h_Mean temp_Mean;
+27         run;
+NOTE: Variable: traffic_volume_Mean
+NOTE: Number of Observations: 90
+NOTE: Seasonality: 7
+NOTE: Decomposition Mode: multoradd
+NOTE: The data set WORK.DAILYAVGTRAFFICWITHMISSINGVALUES has 90 observations and 6 variables.
+NOTE: PROCEDURE TIMESERIES used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         /** Imputing the missing values with mean**/
+30         proc stdize data=DailyAvgTrafficWithMissingValues out=DailyAvgTrafficVolComplete reponly method=mean;
+31         var traffic_volume_Mean clouds_all_Mean rain_1h_Mean snow_1h_Mean temp_Mean;
+32         run;
+NOTE: The data set WORK.DAILYAVGTRAFFICVOLCOMPLETE has 90 observations and 6 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         /*-- Seasonal Model/Trend Model for Traffic Volume Data --*/
+35         proc arima data=DailyAvgTrafficVolComplete;            /** To check if there is short term (weekly) trend/seasonality **/
+36            identify var=traffic_volume_Mean nlag=28;
+37         run;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

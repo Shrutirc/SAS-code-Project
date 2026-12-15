@@ -1,0 +1,106 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /** "Final Project DSCI 5340- Predictive Analytics and Business Forecasting"**/
+4
+5          Title "Traffic Volume Prediction On Metro Interstate I-94";
+6
+7          /* sample rows standing in for Metro_Interstate_Traffic_Volume.csv: 6 days of hourly readings */
+8          data WORK.IMPORT;
+9          	do d = 0 to 5;
+10         		do h = 0 to 15;
+11         			date_time = dhms('01OCT2016'd + d, h, 0, 0);
+12         			traffic_volume = round(3200 + 1500*sin((h-4)/16*2*constant('pi')) + 40*d);
+13         			clouds_all = mod(d*17 + h*7, 100);
+14         			rain_1h = ifn(mod(d+h,9)=0, 0.25, 0);
+15         			snow_1h = 0;
+16         			temp = round(285 + 4*sin(h/16*2*constant('pi')) - d, 0.01);
+17         			output;
+18         		end;
+19         	end;
+20         	format date_time datetime20.;
+21         	drop d h;
+22         run;
+
+NOTE: The data set WORK.IMPORT has 96 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /**Display the contents of data set **/
+25         PROC CONTENTS DATA=WORK.IMPORT; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         /**Extracting date from dateTime variable and creating a new variable for date **/
+28         data WORK.IMPORT;
+29         set WORK.IMPORT;
+30         date1 = datepart(date_time);
+31         format date1 date9.;
+32         run;
+
+NOTE: There were 96 observations read from the data set WORK.IMPORT.
+NOTE: The data set WORK.IMPORT has 96 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+33
+34         /**Converting all hourly observations to daily observations by Calculating
+35         average of all numeric variables**/
+36         proc MEANS data=WORK.IMPORT MEAN noprint;
+37         class date1;
+38         var traffic_volume clouds_all rain_1h snow_1h temp ;
+39         Output Out=DailyAvgTraffic(drop = _type_ _freq_) mean= /autoname autolabel;
+40         run;
+NOTE: The data set WORK.DAILYAVGTRAFFIC has 7 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         /** deleting first observation**/
+43         data DailyAvgTraffic;
+44         set DailyAvgTraffic;
+45         IF _N_ = 1 THEN DELETE;
+46         run;
+
+NOTE: There were 7 observations read from the data set WORK.DAILYAVGTRAFFIC.
+NOTE: The data set WORK.DAILYAVGTRAFFIC has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         proc TIMEID data=DailyAvgTraffic outintervaldetails=outint print=values;
+49         id date1 interval=day;
+50         ods output Decomposition = decomp;
+51         run;
+
+NOTE: There were 6 observations read from the data set WORK.DAILYAVGTRAFFIC.
+NOTE: The data set WORK.OUTINT has 1 observations and 38 variables.
+NOTE: PROCEDURE TIMEID used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         /** Line plot visualization of original data **/
+54         Title "Time Series Plot ";
+55         proc sgplot  data=DailyAvgTraffic;
+56         series x=date1 y=traffic_volume_Mean;
+57         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+

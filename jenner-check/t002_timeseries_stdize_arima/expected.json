@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T06:15:00Z",
+  "_captured_run_id": "r_60f6a519e68a49ceb9158dccc44f8cb8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DAILYAVGTRAFFIC has 86 observations and 6 variables.",
+    "NOTE: Number of Observations: 90",
+    "NOTE: The data set WORK.DAILYAVGTRAFFICWITHMISSINGVALUES has 90 observations and 6 variables.",
+    "NOTE: The data set WORK.DAILYAVGTRAFFICVOLCOMPLETE has 90 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
